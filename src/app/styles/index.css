@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --color-*: initial;
+
+    --color-primary: rgb(var(--primary));
+    --color-on-primary: rgb(var(--on-primary));
+    --color-primary-container: rgb(var(--primary-container));
+    --color-on-primary-container: rgb(var(--on-primary-container));
+    --color-secondary: rgb(var(--secondary));
+    --color-on-secondary: rgb(var(--on-secondary));
+    --color-secondary-container: rgb(var(--secondary-container));
+    --color-on-secondary-container: rgb(var(--on-secondary-container));
+    --color-tertiary: rgb(var(--tertiary));
+    --color-on-tertiary: rgb(var(--on-tertiary));
+    --color-tertiary-container: rgb(var(--tertiary-container));
+    --color-on-tertiary-container: rgb(var(--on-tertiary-container));
+    --color-error: rgb(var(--error));
+    --color-on-error: rgb(var(--on-error));
+    --color-error-container: rgb(var(--error-container));
+    --color-on-error-container: rgb(var(--on-error-container));
+    --color-background: rgb(var(--background));
+    --color-on-background: rgb(var(--on-background));
+    --color-surface: rgb(var(--surface));
+    --color-surface-dim: rgb(var(--surface-dim));
+    --color-surface-bright: rgb(var(--surface-bright));
+    --color-surface-container-lowest: rgb(var(--surface-container-lowest));
+    --color-surface-container-low: rgb(var(--surface-container-low));
+    --color-surface-container: rgb(var(--surface-container));
+    --color-surface-container-high: rgb(var(--surface-container-high));
+    --color-surface-container-highest: rgb(var(--surface-container-highest));
+    --color-on-surface: rgb(var(--on-surface));
+    --color-surface-variant: rgb(var(--surface-variant));
+    --color-on-surface-variant: rgb(var(--on-surface-variant));
+    --color-outline: rgb(var(--outline));
+    --color-outline-variant: rgb(var(--outline-variant));
+    --color-inverse-surface: rgb(var(--inverse-surface));
+    --color-inverse-on-surface: rgb(var(--inverse-on-surface));
+    --color-inverse-primary: rgb(var(--inverse-primary));
+    --color-shadow: rgb(var(--shadow));
+    --color-scrim: rgb(var(--scrim));
+
+    --font-sans: "Manrope", system-ui, sans-serif;
+    --font-serif: "Bitter", Georgia, serif;
+
+    --text-display-md: 32px;
+    --text-display-md--line-height: 40px;
+    --text-display-md--letter-spacing: -0.5px;
+    --text-display-md--font-weight: 600;
+    --text-headline-lg: 24px;
+    --text-headline-lg--line-height: 32px;
+    --text-headline-lg--letter-spacing: -0.25px;
+    --text-headline-lg--font-weight: 600;
+    --text-headline-md: 20px;
+    --text-headline-md--line-height: 28px;
+    --text-headline-md--letter-spacing: -0.15px;
+    --text-headline-md--font-weight: 600;
+    --text-title-lg: 18px;
+    --text-title-lg--line-height: 26px;
+    --text-title-lg--font-weight: 600;
+    --text-title-md: 15px;
+    --text-title-md--line-height: 22px;
+    --text-title-md--font-weight: 600;
+    --text-body-lg: 15px;
+    --text-body-lg--line-height: 24px;
+    --text-body-md: 14px;
+    --text-body-md--line-height: 20px;
+    --text-body-sm: 12px;
+    --text-body-sm--line-height: 18px;
+    --text-body-sm--letter-spacing: 0.1px;
+    --text-label-lg: 14px;
+    --text-label-lg--line-height: 20px;
+    --text-label-lg--font-weight: 500;
+    --text-label-md: 12px;
+    --text-label-md--line-height: 16px;
+    --text-label-md--letter-spacing: 0.2px;
+    --text-label-md--font-weight: 500;
+    --text-label-sm: 11px;
+    --text-label-sm--line-height: 14px;
+    --text-label-sm--letter-spacing: 0.3px;
+    --text-label-sm--font-weight: 500;
+    --text-mono-sm: 12px;
+    --text-mono-sm--line-height: 18px;
+    --text-mono-sm--font-weight: 500;
+
+    --spacing-gutter-xs: 4px;
+    --spacing-gutter-sm: 8px;
+    --spacing-gutter-md: 16px;
+    --spacing-gutter-lg: 24px;
+    --spacing-gutter-xl: 32px;
+    --spacing-section: 48px;
+    --spacing-page-margin: 24px;
+
+    --container-workspace: 1440px;
+    --breakpoint-lg: 64rem;
+
+    --radius-sm: 4px;
+    --radius-default: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+    --border-width-editor-quote: 3px;
+
+    --shadow-subtle: 0 1px 3px rgb(27 28 26 / 0.04);
+
+    --duration-state-change: 120ms;
+    --duration-surface-enter: 180ms;
+    --duration-surface-exit: 120ms;
+    --ease-state-change: ease-out;
+    --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+    --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+
+        --primary: 0 97 148;
+        --on-primary: 255 255 255;
+        --primary-container: 0 123 185;
+        --on-primary-container: 253 252 255;
+        --secondary: 67 97 124;
+        --on-secondary: 255 255 255;
+        --secondary-container: 193 224 255;
+        --on-secondary-container: 69 100 127;
+        --tertiary: 137 77 0;
+        --on-tertiary: 255 255 255;
+        --tertiary-container: 172 98 0;
+        --on-tertiary-container: 255 251 255;
+        --error: 186 26 26;
+        --on-error: 255 255 255;
+        --error-container: 255 218 214;
+        --on-error-container: 147 0 10;
+        --background: 247 249 251;
+        --on-background: 25 28 30;
+        --surface: 247 249 251;
+        --surface-dim: 216 218 220;
+        --surface-bright: 247 249 251;
+        --surface-container-lowest: 255 255 255;
+        --surface-container-low: 242 244 246;
+        --surface-container: 236 238 240;
+        --surface-container-high: 230 232 234;
+        --surface-container-highest: 224 227 229;
+        --on-surface: 25 28 30;
+        --surface-variant: 219 227 238;
+        --on-surface-variant: 63 72 80;
+        --outline: 112 120 129;
+        --outline-variant: 191 199 210;
+        --inverse-surface: 45 49 51;
+        --inverse-on-surface: 239 241 243;
+        --inverse-primary: 147 204 255;
+        --shadow: 0 0 0;
+        --scrim: 0 0 0;
+    }
+
+    .dark {
+        color-scheme: dark;
+
+        --primary: 147 204 255;
+        --on-primary: 0 51 81;
+        --primary-container: 49 152 220;
+        --on-primary-container: 0 21 36;
+        --secondary: 171 202 233;
+        --on-secondary: 17 51 75;
+        --secondary-container: 45 76 102;
+        --on-secondary-container: 157 188 218;
+        --tertiary: 255 184 117;
+        --on-tertiary: 75 40 0;
+        --tertiary-container: 208 125 28;
+        --on-tertiary-container: 33 14 0;
+        --error: 255 180 171;
+        --on-error: 105 0 5;
+        --error-container: 147 0 10;
+        --on-error-container: 255 218 214;
+        --background: 16 20 21;
+        --on-background: 224 227 229;
+        --surface: 16 20 21;
+        --surface-dim: 16 20 21;
+        --surface-bright: 54 58 59;
+        --surface-container-lowest: 11 15 16;
+        --surface-container-low: 25 28 30;
+        --surface-container: 29 32 34;
+        --surface-container-high: 39 42 44;
+        --surface-container-highest: 50 53 55;
+        --on-surface: 224 227 229;
+        --surface-variant: 63 72 80;
+        --on-surface-variant: 191 199 210;
+        --outline: 137 146 155;
+        --outline-variant: 63 72 80;
+        --inverse-surface: 224 227 229;
+        --inverse-on-surface: 45 49 51;
+        --inverse-primary: 0 99 152;
+        --shadow: 0 0 0;
+        --scrim: 0 0 0;
+    }
+
+    body {
+        background-color: rgb(var(--background));
+        color: rgb(var(--on-background));
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

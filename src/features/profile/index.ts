@@ -1,0 +1,12 @@
+export { ROLE_OPTIONS, DEFAULT_ROLE, NAME_MAX_LENGTH } from "./constants";
+export { useProfileStore } from "./store/useProfileStore";
+export { useProfile } from "./hooks/useProfile";
+export type { UseProfileResult } from "./hooks/useProfile";
+export { ProfileDialog } from "./components/ProfileDialog";
+export type { ProfileDialogMode, ProfileDialogProps } from "./components/ProfileDialog";
+export { ProfileGate } from "./components/ProfileGate";
+export { ProfileForm } from "./components/ProfileForm";
+export type { ProfileFormProps } from "./components/ProfileForm";
+export { normalizeName } from "./lib/normalizeName";
+export { profileFormSchema, userProfileSchema } from "./schema";
+export type { ProfileFormValues, UserProfile, UserRole } from "./types";
