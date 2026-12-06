@@ -3,6 +3,25 @@ import { createJSONStorage, persist, type StateStorage } from "zustand/middlewar
 import { storage } from "@/shared/lib/storage";
 import type { Template } from "../types";
 import type { ImportPlan } from "../services/planImport";
+import { partOfSpeechTemplate } from "./defaults/partOfSpeechTemplate";
+import { nounsAndPronounsTemplate } from "./defaults/nounsAndPronounsTemplate";
+import { verbsTemplate } from "./defaults/verbsTemplate";
+import { presentSimpleTemplate } from "./defaults/presentSimpleTemplate";
+import { presentContinuousTemplate } from "./defaults/presentContinuousTemplate";
+import { presentPerfectTemplate } from "./defaults/presentPerfectTemplate";
+import { presentPerfectContinuousTemplate } from "./defaults/presentPerfectContinuousTemplate";
+import {
+    pastContinuousTemplate,
+    pastPerfectContinuousTemplate,
+    pastPerfectTemplate,
+    pastSimpleTemplate,
+} from "./defaults/pastTenseTemplate";
+import {
+    futureContinuousTemplate,
+    futurePerfectContinuousTemplate,
+    futurePerfectTemplate,
+    futureSimpleTemplate,
+} from "./defaults/futureTenseTemplate";
 
 const STORAGE_KEY = "english-lesson-templates";
 const PERSIST_VERSION = 2;
@@ -73,7 +92,23 @@ function isPersistedTemplateState(value: unknown): value is TemplateStoreState {
 export const useTemplateStore = create<TemplateStore>()(
     persist(
         (set, get) => ({
-            templates: [],
+            templates: [
+                partOfSpeechTemplate,
+                nounsAndPronounsTemplate,
+                verbsTemplate,
+                presentSimpleTemplate,
+                presentContinuousTemplate,
+                presentPerfectTemplate,
+                presentPerfectContinuousTemplate,
+                pastSimpleTemplate,
+                pastContinuousTemplate,
+                pastPerfectTemplate,
+                pastPerfectContinuousTemplate,
+                futureSimpleTemplate,
+                futureContinuousTemplate,
+                futurePerfectTemplate,
+                futurePerfectContinuousTemplate,
+            ],
             addTemplate: (template) =>
                 set((state) => {
                     if (state.templates.some((item) => item.id === template.id)) {

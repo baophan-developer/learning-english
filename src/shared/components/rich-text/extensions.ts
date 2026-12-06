@@ -36,6 +36,9 @@ export function createRichTextExtensions({
 }: RichTextExtensionOptions = {}): Extensions {
     return [
         StarterKit.configure({
+            heading: {
+                levels: [1, 2, 3, 4],
+            },
             link: {
                 openOnClick: false,
                 defaultProtocol: "https",
