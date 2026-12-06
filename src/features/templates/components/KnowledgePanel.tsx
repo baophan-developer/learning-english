@@ -78,7 +78,7 @@ export function KnowledgePanel({
                 name="knowledge"
                 label="Kiến thức bài học"
                 placeholder="Nhập nội dung kiến thức..."
-                toolbar="basic"
+                toolbar="full"
                 contentClassName="min-h-72"
                 status={<EditorStatus language={language} wordCount={wordCount} />}
                 className="grid gap-gutter-sm"
