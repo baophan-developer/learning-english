@@ -30,7 +30,6 @@ export const APP_ROUTE_HANDLES = {
         activeNav: ROUTES.library,
         access: { permissions: ["practice:use"] },
     },
-    demo: { title: "Thành phần nền tảng", access: {} },
 } satisfies Record<string, RouteHandle>;
 
 export const NAV_ROUTE_CONFIG = [

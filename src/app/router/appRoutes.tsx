@@ -73,14 +73,6 @@ const pageRoutes: RouteObject[] = [
         },
         handle: APP_ROUTE_HANDLES.practice,
     }),
-    withAccess(APP_ROUTE_HANDLES.demo.access, {
-        path: ROUTES.demo,
-        lazy: async () => {
-            const { ComponentsDemoPage } = await import("@/features/demo");
-            return { Component: ComponentsDemoPage };
-        },
-        handle: APP_ROUTE_HANDLES.demo,
-    }),
     {
         path: "*",
         Component: NotFoundPage,
